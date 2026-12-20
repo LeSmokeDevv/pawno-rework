@@ -1,0 +1,6 @@
+In Termux:
+  chmod +x termux-setup.sh termux-check.sh
+  ./termux-setup.sh
+  ./termux-check.sh
+
+Then upload this project folder to GitHub and run Actions.

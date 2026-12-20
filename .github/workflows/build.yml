@@ -1,0 +1,68 @@
+name: Build Pawno Rework and compiler package
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  gui:
+    name: Build GUI ${{ matrix.arch }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86
+            python-arch: x86
+          - arch: x64
+            python-arch: x64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: ${{ matrix.python-arch }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build standalone GUI
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onefile `
+            --name Pawno-Rework-${{ matrix.arch }} `
+            --add-data "pawno/pawncc.exe;pawno" `
+            --add-data "pawno/pawnc.dll;pawno" `
+            --add-data "pawno/libpawnc.dll;pawno" `
+            --add-data "pawno/include;pawno/include" `
+            --exclude-module unittest `
+            --exclude-module pydoc `
+            --exclude-module doctest `
+            --exclude-module setuptools `
+            --exclude-module pkg_resources `
+            --exclude-module distutils `
+            --exclude-module sqlite3 `
+            --exclude-module xmlrpc `
+            app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pawno-Rework-GUI-${{ matrix.arch }}
+          path: dist/Pawno-Rework-${{ matrix.arch }}.exe
+          if-no-files-found: error
+
+  compiler-package:
+    name: Package original SA-MP compiler
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create drop-in package
+        run: |
+          cd compiler-drop-in
+          zip -r ../Pawno-Compiler-DropIn-SA-MP-0.3.7.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pawno-Compiler-DropIn-SA-MP-0.3.7
+          path: Pawno-Compiler-DropIn-SA-MP-0.3.7.zip
+          if-no-files-found: error
