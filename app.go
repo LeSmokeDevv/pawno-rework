@@ -341,6 +341,10 @@ func (a *App) drawHeader(r Rect) {
 	a.drawIcon(Rect{r.X + a.dp(10), r.Y + (r.H-ic)/2, ic, ic})
 	x := r.X + a.dp(48)
 	for i, m := range a.menus() {
+		i := i
+		_ = i
+		m := m
+		_ = m
 		w := a.p.TextWidth(m.title, fUI) + a.dp(24)
 		br := Rect{x, r.Y + a.dp(6), w, r.H - a.dp(12)}
 		open := a.menu != nil && a.menu.bar == i
@@ -390,6 +394,8 @@ func (a *App) drawToolbar(r Rect) {
 	y := r.Y + (r.H-h)/2
 	hint := ""
 	for _, t := range a.tools() {
+		t := t
+		_ = t
 		if t.icon == "" {
 			a.s.Round(Rect{x + a.dp(3), y + a.dp(6), max(1, a.dp(1)), h - a.dp(12)}, 0, 0xFFFFFF, 0xFFFFFF, 0.22, 0.10)
 			x += a.dp(13)

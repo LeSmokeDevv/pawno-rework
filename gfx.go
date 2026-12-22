@@ -44,6 +44,8 @@ func (s *Surface) span(y, x0, x1 int, c uint32, k uint32) {
 	row := s.Pix[y*s.W+x0 : y*s.W+x1]
 	if k >= 256 {
 		for i := range row {
+			i := i
+			_ = i
 			row[i] = c
 		}
 		return
@@ -51,6 +53,10 @@ func (s *Surface) span(y, x0, x1 int, c uint32, k uint32) {
 	// на гладком фоне соседние пиксели совпадают — не считаем дважды
 	prev, res := row[0], blend(row[0], c, k)
 	for i, p := range row {
+		i := i
+		_ = i
+		p := p
+		_ = p
 		if p != prev {
 			prev, res = p, blend(p, c, k)
 		}
@@ -93,6 +99,8 @@ func (s *Surface) Round(r Rect, rad int, top, bot Color, a0, a1 float64) {
 		s.span(y, r.X+rad, r.X+r.W-rad, c, uint32(a*256))
 		for i := 0; i < rad; i++ {
 			for _, x := range [2]int{r.X + i, r.X + r.W - 1 - i} {
+				x := x
+				_ = x
 				d := sdf(float64(x)+0.5, float64(y)+0.5, r, float64(rad))
 				s.put(x, y, c, a*min(1, 0.5-d))
 			}
@@ -240,6 +248,8 @@ func (s *Surface) Wallpaper() {
 		for x := 0; x < s.W; x++ {
 			r, g, b := 14+10*t, 16+4*t, 38+22*t
 			for _, o := range orbs {
+				o := o
+				_ = o
 				dx, dy := float64(x)-o.x, float64(y)-o.y
 				if d := (dx*dx + dy*dy) / (o.r * o.r); d < 1 {
 					k := (1 - d) * (1 - d) * o.k

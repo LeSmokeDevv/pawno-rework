@@ -476,6 +476,8 @@ func (w *winPlatform) Associate(on bool) error {
 			return err
 		}
 		for _, kv := range [][2]string{
+			kv := kv
+			_ = kv
 			{`Software\Classes\` + progID, "PAWN script"},
 			{`Software\Classes\` + progID + `\DefaultIcon`, exe + ",0"},
 			{`Software\Classes\` + progID + `\shell\open\command`, `"` + exe + `" "%1"`},
@@ -762,6 +764,10 @@ func main() {
 	inst, _, _ := pModuleHandle.Call(0)
 	icon, _, _ := pLoadIcon.Call(inst, 1)
 	for i, id := range []uintptr{32512, 32513, 32649, 32644, 32645} {
+		i := i
+		_ = i
+		id := id
+		_ = id
 		w.cursors[i], _, _ = pLoadCursor.Call(0, id)
 	}
 	class := u16("PawnoReworkWindow")
@@ -797,6 +803,8 @@ func main() {
 	// тёмный заголовок окна (на старых Windows вызовы просто ничего не делают)
 	if pDwmSetAttr.Find() == nil {
 		for _, kv := range [][2]uint32{{20, 1}, {33, 2}, {35, 0x00301A14}, {36, 0x00FFFFFF}} {
+			kv := kv
+			_ = kv
 			v := kv[1]
 			pDwmSetAttr.Call(hwnd, uintptr(kv[0]), uintptr(unsafe.Pointer(&v)), 4)
 		}

@@ -40,6 +40,10 @@ func splitLines(s string) [][]rune {
 	parts := strings.Split(s, "\n")
 	out := make([][]rune, len(parts))
 	for i, p := range parts {
+		i := i
+		_ = i
+		p := p
+		_ = p
 		out[i] = []rune(p)
 	}
 	return out

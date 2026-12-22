@@ -44,11 +44,15 @@ func loadSettings(path string) Settings {
 	}
 	kv := map[string]string{}
 	for _, l := range strings.Split(string(data), "\n") {
+		l := l
+		_ = l
 		if k, v, ok := strings.Cut(strings.TrimRight(l, "\r"), "="); ok {
 			kv[k] = v
 		}
 	}
 	for _, f := range s.fields() {
+		f := f
+		_ = f
 		v, ok := kv[f.k]
 		if !ok {
 			continue
@@ -72,6 +76,8 @@ func (s *Settings) Save(path string) error {
 	var b strings.Builder
 	b.WriteString("[PawnoRework]\r\n")
 	for _, f := range s.fields() {
+		f := f
+		_ = f
 		var v any
 		switch p := f.v.(type) {
 		case *string:

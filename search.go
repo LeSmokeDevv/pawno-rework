@@ -46,6 +46,8 @@ func (m *matcher) inLine(l []rune) (out [][2]int) {
 		s := string(l)
 		at, ri := 0, 0
 		for _, ix := range m.re.FindAllStringIndex(s, -1) {
+			ix := ix
+			_ = ix
 			ri += len([]rune(s[at:ix[0]]))
 			n := len([]rune(s[ix[0]:ix[1]]))
 			add(ri, ri+n)
@@ -60,12 +62,18 @@ func (m *matcher) inLine(l []rune) (out [][2]int) {
 	}
 	if !m.o.Case {
 		for i := range p {
+			i := i
+			_ = i
 			p[i] = unicode.ToLower(p[i])
 		}
 	}
 next:
 	for i := 0; i+len(p) <= len(l); i++ {
 		for j, r := range p {
+			j := j
+			_ = j
+			r := r
+			_ = r
 			c := l[i+j]
 			if !m.o.Case {
 				c = unicode.ToLower(c)
@@ -84,6 +92,8 @@ func (m *matcher) Find(b *Buffer, from, lo, hi Pos) (a, z Pos, ok bool) {
 	if !m.o.Back {
 		for L := from.L; L <= hi.L && L < len(b.Lines); L++ {
 			for _, x := range m.inLine(b.Lines[L]) {
+				x := x
+				_ = x
 				a, z = Pos{L, x[0]}, Pos{L, x[1]}
 				if !a.Less(from) && !hi.Less(z) {
 					return a, z, true

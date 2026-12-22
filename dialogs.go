@@ -47,6 +47,10 @@ func (a *App) openMenu(bar, x, y int, items any) {
 
 func (m *popup) hover(x, y int) {
 	for i, r := range m.rects {
+		i := i
+		_ = i
+		r := r
+		_ = r
 		if r.Has(x, y) && m.items[i].text != "" {
 			m.sel = i
 		}
@@ -70,6 +74,10 @@ func (a *App) drawPopup() {
 	if m.bar >= 0 {
 		x := a.layout().head.X + a.dp(48)
 		for i, d := range a.menus() {
+			i := i
+			_ = i
+			d := d
+			_ = d
 			w := a.p.TextWidth(d.title, fUI) + a.dp(24)
 			br := Rect{x, a.layout().head.Y + a.dp(6), w, a.layout().head.H - a.dp(12)}
 			i, items := i, d.items
@@ -80,6 +88,8 @@ func (a *App) drawPopup() {
 	rowH, sepH := a.dp(28), a.dp(9)
 	w, h := a.dp(220), a.dp(12)
 	for _, it := range m.items {
+		it := it
+		_ = it
 		if it.text == "" {
 			h += sepH
 			continue
@@ -93,6 +103,10 @@ func (a *App) drawPopup() {
 	y := r.Y + a.dp(6)
 	m.rects = m.rects[:0]
 	for i, it := range m.items {
+		i := i
+		_ = i
+		it := it
+		_ = it
 		if it.text == "" {
 			a.s.Round(Rect{r.X + a.dp(14), y + sepH/2, w - a.dp(28), 1}, 0, 0xFFFFFF, 0xFFFFFF, 0.16, 0.16)
 			m.rects = append(m.rects, Rect{})
@@ -231,6 +245,10 @@ func (a *App) dialogKey(vk int, ctrl, shift bool) {
 		return
 	case kEnter:
 		for i, b := range d.Buttons {
+			i := i
+			_ = i
+			b := b
+			_ = b
 			if b.Primary {
 				a.press(i)
 				return
@@ -276,6 +294,8 @@ func (a *App) dialogKey(vk int, ctrl, shift bool) {
 	case ctrl && vk == 'V':
 		var s []rune
 		for _, r := range a.p.ClipGet() {
+			r := r
+			_ = r
 			if r == '\n' || r == '\r' {
 				break
 			}
@@ -290,6 +310,8 @@ func (a *App) drawDialog(d *Dialog) {
 	lineH, fieldH, checkH := a.dp(21), a.dp(58), a.dp(28)
 	w := max(a.dp(420), a.dp(d.Width))
 	for _, l := range d.Lines {
+		l := l
+		_ = l
 		w = max(w, a.p.TextWidth(l, fUI)+a.dp(56))
 	}
 	w = min(w, s.W-a.dp(20))
@@ -314,10 +336,16 @@ func (a *App) drawDialog(d *Dialog) {
 		y += a.dp(100)
 	}
 	for _, l := range d.Lines {
+		l := l
+		_ = l
 		a.label(Rect{r.X + a.dp(28), y, w - a.dp(56), lineH}, l, fUI, 0xDCE5FF, d.Icon)
 		y += lineH
 	}
 	for i, f := range d.Fields {
+		i := i
+		_ = i
+		f := f
+		_ = f
 		a.label(Rect{r.X + a.dp(30), y, w - a.dp(60), a.dp(20)}, f.Label, fSmall, 0xA9BBEA, false)
 		br := Rect{r.X + a.dp(24), y + a.dp(20), w - a.dp(48), a.dp(32)}
 		s.Round(br, br.H/2, 0x050818, 0x0C1230, 0.85, 0.85)
@@ -352,6 +380,10 @@ func (a *App) drawDialog(d *Dialog) {
 	}
 	colW := (w - a.dp(48)) / 2
 	for i, c := range d.Checks {
+		i := i
+		_ = i
+		c := c
+		_ = c
 		cr := Rect{r.X + a.dp(24) + (i%2)*colW, y + (i/2)*checkH + a.dp(4), colW, checkH}
 		// переключатель в стиле iOS
 		sw := Rect{cr.X + a.dp(2), cr.Y + a.dp(5), a.dp(34), a.dp(20)}
@@ -373,6 +405,10 @@ func (a *App) drawDialog(d *Dialog) {
 	bw = min(bw, a.dp(170))
 	x := r.X + (w-(bw*len(d.Buttons)+gap*(len(d.Buttons)-1)))/2
 	for i, b := range d.Buttons {
+		i := i
+		_ = i
+		b := b
+		_ = b
 		br := Rect{x, y, bw, a.dp(36)}
 		c, al := Color(0xAFC0FF), 0.18
 		if b.Primary {

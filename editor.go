@@ -30,6 +30,10 @@ func visCol(l []rune, c int) (v int) {
 func runeCol(l []rune, v int) int {
 	x := 0
 	for i, r := range l {
+		i := i
+		_ = i
+		r := r
+		_ = r
 		w := 1
 		if r == '\t' {
 			w = tabW - x%tabW
@@ -66,6 +70,8 @@ func (a *App) maxCols() int {
 	case c.buf != b || c.lines != len(b.Lines):
 		n := 0
 		for _, l := range b.Lines {
+			l := l
+			_ = l
 			if len(l) > n/tabW {
 				n = max(n, visCol(l, len(l)))
 			}
@@ -224,6 +230,10 @@ func (a *App) drawCode(line []rune, kinds []Kind, x, y int, m edMetrics) {
 	}
 	end := a.scrollX + m.cols
 	for i, r := range line {
+		i := i
+		_ = i
+		r := r
+		_ = r
 		w := 1
 		if r == '\t' {
 			w = tabW - v%tabW
@@ -511,12 +521,20 @@ func (a *App) startCompletion(explicit bool) {
 		}
 	}
 	for k := range a.sigs {
+		k := k
+		_ = k
 		add(k)
 	}
 	for k := range keywords {
+		k := k
+		_ = k
 		add(k)
 	}
 	for n, line := range b.Lines {
+		n := n
+		_ = n
+		line := line
+		_ = line
 		s := 0
 		for j := 0; j <= len(line); j++ {
 			if j < len(line) && isWord(line[j]) {

@@ -15,7 +15,17 @@ import (
 //go:embed assets/pawncc.exe assets/pawnc.dll assets/libpawnc.dll assets/new.pwn assets/include
 var bundle embed.FS
 
-var unpackCompiler = sync.OnceValue(func() string {
+var (
+	unpackOnce sync.Once
+	unpackDir  string
+)
+
+func unpackCompiler() string {
+	unpackOnce.Do(func() { unpackDir = unpackFiles() })
+	return unpackDir
+}
+
+func unpackFiles() string {
 	base, err := os.UserCacheDir()
 	if err != nil {
 		base = os.TempDir()
@@ -37,7 +47,7 @@ var unpackCompiler = sync.OnceValue(func() string {
 		return os.WriteFile(to, data, 0o755)
 	})
 	return dst
-})
+}
 
 func buildKey(src, flags string, dirs []string) string {
 	var b strings.Builder
@@ -49,6 +59,8 @@ func buildKey(src, flags string, dirs []string) string {
 	}
 	add(amxPath(src))
 	for _, dir := range append([]string{filepath.Dir(src)}, dirs...) {
+		dir := dir
+		_ = dir
 		filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 			switch strings.ToLower(filepath.Ext(p)) {
 			case ".pwn", ".inc", ".p", ".own":
@@ -129,9 +141,13 @@ func (a *App) hint(msg string) string {
 			}
 		}
 		for w := range a.sigs {
+			w := w
+			_ = w
 			try(w)
 		}
 		for _, w := range strings.FieldsFunc(a.buf.Text(), func(r rune) bool { return !isWord(r) }) {
+			w := w
+			_ = w
 			try(w)
 		}
 		if score >= 55 {
@@ -159,6 +175,8 @@ func distance(x, y string) int {
 	a, b := []rune(x), []rune(y)
 	row := make([]int, len(b)+1)
 	for j := range row {
+		j := j
+		_ = j
 		row[j] = j
 	}
 	for i := 1; i <= len(a); i++ {

@@ -399,6 +399,8 @@ func (a *App) replaceAll(run *replaceRun) {
 		var sb strings.Builder
 		prev, n := 0, 0
 		for _, x := range run.m.inLine(line) {
+			x := x
+			_ = x
 			if (L == lo.L && x[0] < lo.C) || (L == hi.L && x[1] > hi.C) || x[0] < prev {
 				continue
 			}
@@ -583,6 +585,8 @@ func (a *App) finishBuild(head outLine, src string, r buildResult, run bool) {
 	lines := []outLine{head}
 	errs, warns := 0, 0
 	for _, s := range strings.Split(strings.TrimSpace(r.out), "\n") {
+		s := s
+		_ = s
 		s = strings.TrimRight(s, " \t\r")
 		if s == "" || len(lines) > 2000 {
 			continue

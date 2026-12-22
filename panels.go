@@ -61,6 +61,8 @@ func (a *App) drawOutput(r Rect) {
 	btn(r.X+r.W-a.dp(64), "copy", func() {
 		var s []string
 		for _, l := range a.out {
+			l := l
+			_ = l
 			s = append(s, l.text)
 		}
 		a.p.ClipSet(strings.Join(s, "\r\n"))

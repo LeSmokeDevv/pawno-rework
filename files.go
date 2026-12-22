@@ -32,6 +32,8 @@ func decodeSource(data []byte) (string, Encoding) {
 		e.UTF8, e.BOM, data = true, true, data[3:]
 	} else if utf8.Valid(data) {
 		for _, c := range data {
+			c := c
+			_ = c
 			if c >= 0x80 {
 				e.UTF8 = true
 				break
@@ -52,6 +54,8 @@ func decodeCP1251(data []byte) string {
 	var b strings.Builder
 	b.Grow(len(data))
 	for _, c := range data {
+		c := c
+		_ = c
 		switch {
 		case c < 0x80:
 			b.WriteByte(c)
@@ -75,6 +79,8 @@ func encodeSource(text string, e Encoding) (out []byte, lost int) {
 	}
 	out = make([]byte, 0, len(text))
 	for _, r := range text {
+		r := r
+		_ = r
 		switch {
 		case r < 0x80:
 			out = append(out, byte(r))
@@ -83,6 +89,10 @@ func encodeSource(text string, e Encoding) (out []byte, lost int) {
 		default:
 			c := byte('?')
 			for i, x := range cp1251hi {
+				i := i
+				_ = i
+				x := x
+				_ = x
 				if x == r {
 					c = byte(0x80 + i)
 					break
@@ -136,8 +146,12 @@ func loadNatives(dirs []string) (list []Func, sigs map[string]string) {
 	sigs = map[string]string{}
 	files := map[string]string{}
 	for _, d := range dirs {
+		d := d
+		_ = d
 		m, _ := os.ReadDir(d)
 		for _, en := range m {
+			en := en
+			_ = en
 			k := strings.ToLower(en.Name())
 			if strings.HasSuffix(k, ".inc") && !en.IsDir() && files[k] == "" {
 				files[k] = filepath.Join(d, en.Name())
@@ -146,10 +160,14 @@ func loadNatives(dirs []string) (list []Func, sigs map[string]string) {
 	}
 	names := make([]string, 0, len(files))
 	for k := range files {
+		k := k
+		_ = k
 		names = append(names, k)
 	}
 	sort.Strings(names)
 	for _, k := range names {
+		k := k
+		_ = k
 		data, err := os.ReadFile(files[k])
 		if err != nil {
 			continue
@@ -157,6 +175,8 @@ func loadNatives(dirs []string) (list []Func, sigs map[string]string) {
 		text, _ := decodeSource(data)
 		var fs []Func
 		for _, l := range strings.Split(text, "\n") {
+			l := l
+			_ = l
 			if m := nativeRe.FindStringSubmatch(l); m != nil && sigs[m[1]] == "" {
 				sigs[m[1]] = m[1] + m[2]
 				fs = append(fs, Func{Name: m[1], Sig: m[1] + m[2]})
@@ -175,6 +195,8 @@ func loadNatives(dirs []string) (list []Func, sigs map[string]string) {
 func compileArgs(file, flags string, dirs []string) []string {
 	args := append([]string{file}, strings.Fields(flags)...)
 	for _, d := range dirs {
+		d := d
+		_ = d
 		args = append(args, "-i"+d)
 	}
 	return args
