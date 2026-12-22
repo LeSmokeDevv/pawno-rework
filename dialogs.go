@@ -128,7 +128,6 @@ func (a *App) drawPopup() {
 		a.label(Rect{ir.X + a.dp(28), y, ir.W - a.dp(30), rowH}, it.text, fUI, c, false)
 		kw := a.p.TextWidth(it.key, fSmall)
 		a.label(Rect{ir.X + ir.W - kw - a.dp(12), y, kw, rowH}, it.key, fSmall, kc, false)
-		i := i
 		a.add(hit{r: ir, down: func(_, _, _ int, _ bool) { a.runItem(i) }})
 		y += rowH
 	}
@@ -374,7 +373,6 @@ func (a *App) drawDialog(d *Dialog) {
 			cx := tx + a.p.TextWidth(string(f.Text[from:f.cur]), fUI)
 			s.Round(Rect{cx, br.Y + a.dp(7), max(1, a.dp(2)), br.H - a.dp(14)}, 1, 0x7FE0FF, 0x7FE0FF, 1, 1)
 		}
-		i, f := i, f
 		a.add(hit{r: br, cursor: curText, down: func(_, _, _ int, _ bool) { d.focus, f.allSel = i, false }})
 		y += fieldH
 	}
@@ -419,7 +417,6 @@ func (a *App) drawDialog(d *Dialog) {
 		}
 		a.gloss(br, br.H/2, c, al)
 		a.label(br, b.Label, fBold, 0xFFFFFF, true)
-		i := i
 		a.add(hit{r: br, cursor: curHand, down: func(_, _, _ int, _ bool) { a.press(i) }})
 		x += bw + gap
 	}

@@ -476,13 +476,13 @@ func (w *winPlatform) Associate(on bool) error {
 			return err
 		}
 		for _, kv := range [][2]string{
-			kv := kv
-			_ = kv
 			{`Software\Classes\` + progID, "PAWN script"},
 			{`Software\Classes\` + progID + `\DefaultIcon`, exe + ",0"},
 			{`Software\Classes\` + progID + `\shell\open\command`, `"` + exe + `" "%1"`},
 			{`Software\Classes\.pwn`, progID},
 		} {
+			kv := kv
+			_ = kv
 			if err := regSet(kv[0], kv[1]); err != nil {
 				return err
 			}
